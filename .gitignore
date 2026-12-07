@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+.original-files.json
+test_customer.py
+test_frontend.cjs
