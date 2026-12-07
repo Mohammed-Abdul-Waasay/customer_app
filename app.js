@@ -24,7 +24,7 @@ async function request(path, body) {
   });
   let data;
   try { data = await response.json(); }
-  catch { throw new Error("The customer server did not return data. Run customer_app/server.py and refresh."); }
+  catch { throw new Error("The customer API did not return JSON. Check that the backend is running and /api requests reach the Python function."); }
   if (!response.ok) throw new Error(data.error || "This request could not be completed.");
   return data;
 }

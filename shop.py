@@ -15,7 +15,9 @@ from dsa import (DoublyLinkedList, CircularLinkedList, PriceBST, linear_search,
                  binary_search, bubble_sort, insertion_sort, build_graph, bfs, dfs,
                  intersection, shortlist)
 
-DATABASE = Path(__file__).resolve().parent / "customer_data.txt"
+DATABASE = (Path(tempfile.gettempdir()) / "tidewise-customer" / "customer_data.txt"
+            if os.environ.get("VERCEL") == "1"
+            else Path(__file__).resolve().parent / "customer_data.txt")
 DEFAULT_NEEDS = {"tank_min": 20, "tank_max": 200, "temp_min": 20, "temp_max": 28,
                  "ph_min": 6, "ph_max": 8.2, "budget_min": 0, "budget_max": 80, "zone": "any"}
 CARE = ["Review your water readings", "Inspect the filter and heater",

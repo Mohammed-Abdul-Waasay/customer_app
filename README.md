@@ -22,6 +22,38 @@ Python 3.8+ is sufficient; no packages need installing. If the port is occupied,
 use `python customer_app/server.py --port 8011` and open that port instead.
 Opening the HTML directly or using Live Server will not provide the Python API.
 
+## Deploy on Vercel
+
+Use this folder (the one containing `vercel.json`) as the Vercel project's
+Root Directory. The config selects the Other framework preset, builds the three
+browser assets into `public/`, and rewrites `/api/*` to the Python function in
+`api/index.py`. No third-party Python packages or separate backend URL are needed.
+The frontend uses same-origin API requests, including on preview deployments.
+
+Commit and push the changed files, including `api/`, `scripts/` and `vercel.json`,
+then redeploy. After deployment, open `/api/state` on your Vercel domain: it
+should return JSON containing `catalogue`, `basket` and `version`. Then open the
+home page and try adding a fish to the basket. Check the function logs in Vercel
+if `/api/state` fails.
+
+On Vercel this is a **temporary demo**: the function writes a fresh synthetic
+database under `/tmp`, because the deployed source directory is read-only.
+It does not copy local customer records into that database. State can disappear
+when an instance restarts and is not shared between instances, so sessions,
+baskets, orders and stock are not reliable across instances or redeployments.
+A lock serializes requests within one instance only. A real hosted shop needs a
+shared database with transactions before relying on saved orders or stock.
+Local runs continue using this folder's `customer_data.txt`.
+
+Only HTML, CSS and JavaScript are copied to the public deployment directory;
+the customer text database and Python source are not published as static assets.
+
+Deployment regression checks (from this folder):
+
+```text
+python -m unittest discover -s tests -v
+```
+
 ## Customer journey
 
 1. Explore a catalogue of twelve demo species with prices, stock and range profiles.

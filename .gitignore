@@ -3,3 +3,5 @@ __pycache__/
 .original-files.json
 test_customer.py
 test_frontend.cjs
+public/
+.vercel/

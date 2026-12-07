@@ -3,8 +3,10 @@ import argparse
 from http.cookies import SimpleCookie, CookieError
 from http.server import BaseHTTPRequestHandler, HTTPServer
 import json
+import os
 from pathlib import Path
 import socket
+from urllib.parse import urlsplit
 
 from shop import Store, Conflict, discover, match, lab
 
@@ -23,6 +25,15 @@ class LocalServer(HTTPServer):
 class Handler(BaseHTTPRequestHandler):
     store = Store()
 
+    def request_path(self):
+        return urlsplit(self.path).path
+
+    def request_scheme(self):
+        # Vercel terminates TLS before forwarding requests to the function.
+        if os.environ.get("VERCEL") == "1":
+            return "https" if self.headers.get("X-Forwarded-Proto") == "https" else "http"
+        return "http"
+
     def token(self):
         try:
             cookie = SimpleCookie(self.headers.get("Cookie", ""))
@@ -38,31 +49,34 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Cache-Control", "no-store")
         self.send_header("X-Content-Type-Options", "nosniff")
         if cookie:
-            self.send_header("Set-Cookie", f"tidewise_customer={cookie}; HttpOnly; SameSite=Strict; Path=/; Max-Age=31536000")
+            secure = "; Secure" if self.request_scheme() == "https" else ""
+            self.send_header("Set-Cookie", f"tidewise_customer={cookie}; HttpOnly; SameSite=Strict; Path=/; Max-Age=31536000{secure}")
         self.end_headers()
         self.wfile.write(raw)
 
     def do_GET(self):
         try:
-            if self.path == "/api/state":
+            path = self.request_path()
+            if path == "/api/state":
                 token, snapshot = self.store.customer(self.token())
                 return self.respond(200, snapshot, cookie=token)
             static = {"/": ("index.html", "text/html; charset=utf-8"),
                       "/app.js": ("app.js", "text/javascript; charset=utf-8"),
                       "/style.css": ("style.css", "text/css; charset=utf-8")}
-            if self.path in static:
-                filename, mime = static[self.path]
+            if path in static:
+                filename, mime = static[path]
                 return self.respond(200, (ROOT / filename).read_bytes(), mime)
             self.respond(404, {"error": "Not found"})
         except (ValueError, OSError) as exc:
             self.respond(500, {"error": str(exc)})
 
     def do_POST(self):
-        if self.path not in ("/api/action", "/api/discover", "/api/match", "/api/lab"):
+        path = self.request_path()
+        if path not in ("/api/action", "/api/discover", "/api/match", "/api/lab"):
             return self.respond(404, {"error": "Not found"})
         origin = self.headers.get("Origin")
-        if origin and origin != "http://" + self.headers.get("Host", ""):
-            return self.respond(403, {"error": "Use this customer app's own localhost address."})
+        if origin and origin != self.request_scheme() + "://" + self.headers.get("Host", ""):
+            return self.respond(403, {"error": "Use this customer app's own address."})
         if self.headers.get_content_type() != "application/json":
             return self.respond(415, {"error": "Send JSON data."})
         try:
@@ -75,12 +89,12 @@ class Handler(BaseHTTPRequestHandler):
             token = self.token()
             content = self.store.read()
             if token not in content["customers"]:
-                raise Conflict("Refresh the page to start your local customer session.")
-            if self.path == "/api/action":
+                raise Conflict("Refresh the page to start your customer session.")
+            if path == "/api/action":
                 result = self.store.act(token, body)
-            elif self.path == "/api/discover":
+            elif path == "/api/discover":
                 result = discover(content["catalogue"], body)
-            elif self.path == "/api/match":
+            elif path == "/api/match":
                 result = match(content["catalogue"], body)
             else:
                 result = lab(content["catalogue"], content["customers"][token], body)
