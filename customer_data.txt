@@ -1,0 +1,269 @@
+{
+  "catalogue": [
+    {
+      "id": 101,
+      "name": "Zebra Danio",
+      "tank_min": 40,
+      "tank_max": 140,
+      "temp_min": 20,
+      "temp_max": 26,
+      "ph_min": 6.5,
+      "ph_max": 8,
+      "zone": "top",
+      "price_cents": 1800,
+      "stock": 12,
+      "color": "#d6a749"
+    },
+    {
+      "id": 102,
+      "name": "Guppy",
+      "tank_min": 20,
+      "tank_max": 100,
+      "temp_min": 22,
+      "temp_max": 28,
+      "ph_min": 7,
+      "ph_max": 8.2,
+      "zone": "top",
+      "price_cents": 1200,
+      "stock": 16,
+      "color": "#ed947f"
+    },
+    {
+      "id": 103,
+      "name": "Goldfish",
+      "tank_min": 80,
+      "tank_max": 250,
+      "temp_min": 16,
+      "temp_max": 22,
+      "ph_min": 6.8,
+      "ph_max": 8,
+      "zone": "mid",
+      "price_cents": 2000,
+      "stock": 7,
+      "color": "#e9a23b"
+    },
+    {
+      "id": 104,
+      "name": "Neon Tetra",
+      "tank_min": 40,
+      "tank_max": 120,
+      "temp_min": 22,
+      "temp_max": 27,
+      "ph_min": 6,
+      "ph_max": 7.5,
+      "zone": "mid",
+      "price_cents": 1000,
+      "stock": 22,
+      "color": "#5ab7d0"
+    },
+    {
+      "id": 105,
+      "name": "Betta",
+      "tank_min": 20,
+      "tank_max": 80,
+      "temp_min": 24,
+      "temp_max": 29,
+      "ph_min": 6.5,
+      "ph_max": 7.8,
+      "zone": "top",
+      "price_cents": 2500,
+      "stock": 6,
+      "color": "#c576bc"
+    },
+    {
+      "id": 106,
+      "name": "Oscar",
+      "tank_min": 200,
+      "tank_max": 500,
+      "temp_min": 22,
+      "temp_max": 28,
+      "ph_min": 6.5,
+      "ph_max": 8,
+      "zone": "mid",
+      "price_cents": 6500,
+      "stock": 3,
+      "color": "#8c9ba0"
+    },
+    {
+      "id": 107,
+      "name": "Corydoras Catfish",
+      "tank_min": 40,
+      "tank_max": 180,
+      "temp_min": 22,
+      "temp_max": 27,
+      "ph_min": 6.2,
+      "ph_max": 7.8,
+      "zone": "bottom",
+      "price_cents": 2200,
+      "stock": 10,
+      "color": "#ae9a7a"
+    },
+    {
+      "id": 108,
+      "name": "Angelfish",
+      "tank_min": 120,
+      "tank_max": 300,
+      "temp_min": 24,
+      "temp_max": 29,
+      "ph_min": 6.4,
+      "ph_max": 7.8,
+      "zone": "mid",
+      "price_cents": 3800,
+      "stock": 5,
+      "color": "#b9bbcc"
+    },
+    {
+      "id": 109,
+      "name": "Rainbowfish",
+      "tank_min": 80,
+      "tank_max": 220,
+      "temp_min": 23,
+      "temp_max": 28,
+      "ph_min": 6.8,
+      "ph_max": 8,
+      "zone": "mid",
+      "price_cents": 3000,
+      "stock": 8,
+      "color": "#df978e"
+    },
+    {
+      "id": 110,
+      "name": "Harlequin Rasbora",
+      "tank_min": 40,
+      "tank_max": 160,
+      "temp_min": 22,
+      "temp_max": 28,
+      "ph_min": 6,
+      "ph_max": 7.6,
+      "zone": "mid",
+      "price_cents": 1600,
+      "stock": 16,
+      "color": "#c49372"
+    },
+    {
+      "id": 111,
+      "name": "Kuhli Loach",
+      "tank_min": 60,
+      "tank_max": 180,
+      "temp_min": 24,
+      "temp_max": 29,
+      "ph_min": 6,
+      "ph_max": 7.5,
+      "zone": "bottom",
+      "price_cents": 2800,
+      "stock": 7,
+      "color": "#d6ac62"
+    },
+    {
+      "id": 112,
+      "name": "Platy",
+      "tank_min": 40,
+      "tank_max": 140,
+      "temp_min": 22,
+      "temp_max": 28,
+      "ph_min": 7,
+      "ph_max": 8.2,
+      "zone": "top",
+      "price_cents": 1800,
+      "stock": 14,
+      "color": "#d58566"
+    }
+  ],
+  "customers": {
+    "84ed413833d821591ca571c2f99e0d1af864fce18e74af12": {
+      "basket": [],
+      "needs": {
+        "tank_min": 20.0,
+        "tank_max": 200.0,
+        "temp_min": 20.0,
+        "temp_max": 28.0,
+        "ph_min": 6.0,
+        "ph_max": 8.2,
+        "budget_min": 0.0,
+        "budget_max": 80.0,
+        "zone": "any"
+      },
+      "orders": [
+        {
+          "id": "TW-96BF3B8C62",
+          "created_at": "2026-12-06T13:32:37+00:00",
+          "status": "Request received",
+          "name": "waza",
+          "phone": "0502314567",
+          "items": [
+            {
+              "fish_id": 104,
+              "name": "Neon Tetra",
+              "quantity": 2,
+              "unit_price_cents": 1000,
+              "line_total_cents": 2000
+            }
+          ],
+          "total_cents": 2000
+        },
+        {
+          "id": "TW-7FBEC015C2",
+          "created_at": "2026-12-06T14:43:52+00:00",
+          "status": "Request received",
+          "name": "waza",
+          "phone": "0502314567",
+          "items": [
+            {
+              "fish_id": 102,
+              "name": "Guppy",
+              "quantity": 1,
+              "unit_price_cents": 1200,
+              "line_total_cents": 1200
+            }
+          ],
+          "total_cents": 1200
+        },
+        {
+          "id": "TW-B639F78D22",
+          "created_at": "2026-12-06T15:27:20+00:00",
+          "status": "Request received",
+          "name": "waza",
+          "phone": "0502314567",
+          "items": [
+            {
+              "fish_id": 102,
+              "name": "Guppy",
+              "quantity": 1,
+              "unit_price_cents": 1200,
+              "line_total_cents": 1200
+            },
+            {
+              "fish_id": 103,
+              "name": "Goldfish",
+              "quantity": 1,
+              "unit_price_cents": 2000,
+              "line_total_cents": 2000
+            }
+          ],
+          "total_cents": 3200
+        }
+      ],
+      "care_index": 0,
+      "care_cycles": 5,
+      "version": 52
+    },
+    "5bd1800c2e7bed3c2a075fcf7322e5aa3f12e2f1d12480d2": {
+      "basket": [],
+      "needs": {
+        "tank_min": 20,
+        "tank_max": 200,
+        "temp_min": 20,
+        "temp_max": 28,
+        "ph_min": 6,
+        "ph_max": 8.2,
+        "budget_min": 0,
+        "budget_max": 80,
+        "zone": "any"
+      },
+      "orders": [],
+      "care_index": 1,
+      "care_cycles": 0,
+      "version": 1
+    }
+  }
+}
